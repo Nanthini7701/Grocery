@@ -1,0 +1,496 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- Header ---------- */
+.market-header {
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.market-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 8%;
+  flex-wrap: wrap;
+}
+
+.market-logo img {
+  height: 50px;
+}
+
+.market-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  margin: 10px 20px;
+}
+
+.market-search input {
+  width: 100%;
+  padding: 10px 15px;
+  border: 2px solid #4CAF50;
+  border-right: none;
+  border-radius: 25px 0 0 25px;
+  outline: none;
+}
+
+.market-search button {
+  background-color: #4CAF50;
+  border: none;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 0 25px 25px 0;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.btn-register {
+  background: #4CAF50;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* ---------- Navbar ---------- */
+.market-navbar {
+  background-color: white;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.market-navbar ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  align-items: center;
+}
+
+.market-navbar a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.nav-search-icon {
+  font-size: 18px;
+  color: #333;
+  cursor: pointer;
+}
+
+/* ---------- Hero Section ---------- */
+.market-hero {
+  position: relative;
+  text-align: left;
+  color: white;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 60vh;
+  object-fit: cover;
+  filter: brightness(60%);
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  transform: translateY(-50%);
+  max-width: 600px;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.hero-btns {
+  margin-top: 20px;
+}
+
+.btn-green {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid #fff;
+  color: rgb(240, 162, 17);
+border-top: none;
+border-left: none;
+border-right: none;
+  padding: 10px 25px;
+ 
+  margin-left: 10px;
+  cursor: pointer;
+}
+/* ---------- Rating Section ---------- */
+.rating-section {
+  display: flex;
+  justify-content: flex-start;
+  padding: 30px 8%;
+  background: #fff;
+  align-items: center;
+}
+
+.rating-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.rating-avatars {
+  display: flex;
+}
+
+.rating-avatars img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  margin-left: -10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.rating-text h3 {
+  font-size: 18px;
+  color: #000;
+  margin-bottom: 3px;
+}
+
+.rating-text p {
+  font-size: 14px;
+  color: #777;
+}
+
+/* ---------- Why Choose Us ---------- */
+.why-section {
+  text-align: center;
+  padding: 60px 8%;
+}
+
+.why-section h2 {
+  color: #f3b000;
+  margin-bottom: 40px;
+}
+
+.why-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.why-card {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  width: 180px;
+  padding: 20px;
+  text-align: center;
+}
+
+.why-card img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 10px;
+}
+
+/* ---------- Categories ---------- */
+.category-section {
+  text-align: center;
+  padding: 50px 8%;
+}
+
+.category-section h2 {
+  color: #f3b000;
+  margin-bottom: 30px;
+}
+
+.category-circles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.cat-item img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+/* ---------- Deals ---------- */
+.deal-section {
+  text-align: center;
+  padding: 50px 8%;
+}
+
+.deal-section h2 {
+  color: #f3b000;
+  margin-bottom: 30px;
+}
+
+.deal-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.deal-card {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 15px;
+  width: 300px;
+  padding: 15px;
+}
+
+.deal-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+/* ---------- Featured Products ---------- */
+.feature-section {
+  text-align: center;
+  padding: 50px 5%;
+  background: #fff;
+}
+
+.feature-heading {
+  color: #d68b00;
+  margin-bottom: 30px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.feature-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.discount-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #7DC855;
+  color: #fff;
+  padding: 5px 8px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+.product-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.feature-details {
+  padding: 15px;
+  text-align: left;
+}
+
+.category-name {
+  color: #777;
+  font-size: 13px;
+}
+
+.rating {
+  font-size: 14px;
+  color: #ffb400;
+  margin-bottom: 5px;
+}
+
+.product-name {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.product-weight {
+  color: #777;
+  font-size: 13px;
+}
+
+.product-price {
+  color: #333;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.add-btn {
+  background: #009b4e;
+  color: #fff;
+  border: none;
+  padding: 6px 15px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* ---------- FAQ Section ---------- */
+.faq-area {
+  padding: 50px 8%;
+  background: #fff;
+}
+
+.faq-item {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+  border-color: #009b4e;
+}
+
+.faq-item h3 {
+  font-size: 18px;
+  color: #000;
+}
+
+.faq-item p {
+  font-size: 14px;
+  color: #555;
+  margin-top: 10px;
+}
+
+/* ---------- Footer ---------- */
+.footer-section {
+  background: #f7a200;
+  color: #000;
+  padding: 40px 8% 10px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-logo h2 {
+  font-size: 22px;
+  color: #006400;
+}
+
+.footer-socials img {
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-links h4 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.4);
+  padding-top: 10px;
+  font-size: 13px;
+  color: #333;
+}
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .market-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .market-search {
+    width: 100%;
+  }
+
+  .why-wrapper, .category-circles, .deal-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .deal-card {
+    width: 90%;
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+  }
+
+  .hero-img {
+    height: 60vh;
+  }
+  .rating-section {
+    justify-content: center;
+    text-align: center;
+  }
+  .rating-content {
+    flex-direction: column;
+  }
+  .rating-avatars img {
+    width: 40px;
+    height: 40px;
+  }
+   .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-links {
+    justify-content: center;
+  }
+}

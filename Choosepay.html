@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Page | The Market</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="CSS/choosepay.css" />
+</head>
+<body>
+ 
+  <!-- Header Section -->
+  <header class="market-header">
+    <div class="market-container">
+      <div class="market-logo">
+        <img src="images/themarket.png" alt="The Market Logo">
+      </div>
+
+      <div class="market-search">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+      <div class="icon-section">
+        <!-- Profile Image -->
+        <div class="profile-pic" id="profileIcon">
+          <img src="images/girlincort.png" alt="Profile Image">
+        </div>
+
+        <!-- Heart Icon -->
+        <a href="wishlist.html" class="icon" id="wishlistIcon">
+          <i class="fa fa-heart"></i>
+          <span class="icon-badge" id="wishlistCount">0</span>
+        </a>
+
+        <!-- Cart Icon -->
+        <a href="Orderdetail.html" class="icon" id="cartIcon">
+          <i class="fa fa-shopping-cart"></i>
+          <span class="icon-badge" id="cartCount">0</span>
+        </a>
+
+        <!-- Bell Icon -->
+        <div class="market-buttons">
+ 
+  <i class="fa-solid fa-bell notification-icon"></i>
+</div>
+
+<!-- Notification Popup -->
+<div class="notification-popup" id="notificationPopup">
+  <h4>Order Updates</h4>
+  <ul>
+    <li>Your order has been placed successfully! We'll notify you once it’s out for delivery.</li>
+    <li>Good news! Your groceries are on the way. Track your delivery in real-time.</li>
+    <li>Your order has been delivered. Thank you for shopping with us!</li>
+  </ul>
+</div>
+       
+
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown" id="profileDropdown">
+          <a href="myaccount.html">Personal Details</a>
+          <a href="Orderdetail.html">My Orders</a>
+          <a href="password.html">Password Management</a>
+          <a href="Traceorder.html">Track Order</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="market-navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Shopping.html" class="active">Shopping</a></li>
+        <li><a href="Categories.html">Categories</a></li>
+        <li><a href="Blogs.html">Blogs</a></li>
+        <li><a href="Contact.html">Contact us</a></li>
+            <li><a href="About.html">About us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Steps -->
+  <div class="progress-steps">
+    <label><input type="radio" checked /> Product card</label>
+    <label><input type="radio" checked /> Check out page</label>
+    <label><input type="radio" checked /> Payment page</label>
+  </div>
+
+  <!-- Products Section -->
+  <section class="product-section">
+    <div class="product-card">
+      <img src="images/aashirvaad.png" alt="Product" />
+      <p>Ashirvaad Attaas</p>
+      <span>22 August 2025</span>
+      <strong>$200</strong>
+    </div>
+    <div class="product-card">
+      <img src="images/banana.png" alt="Product" />
+      <p>Banana</p>
+      <span>22 August 2025</span>
+      <strong>$14</strong>
+    </div>
+    <div class="product-card">
+      <img src="images/cabbage.png" alt="Product" />
+      <p>Cabbage</p>
+      <span>22 August 2025</span>
+      <strong>$134</strong>
+    </div>
+  </section>
+
+  <!-- Order Summary + Payment -->
+  <section class="payment-section">
+    <div class="order-summary">
+      <h4>Order Summary</h4>
+      <p>Items: <span>3</span></p>
+      <p>Subtotal: <span>$348</span></p>
+      <p>Shipping: <span>Rs.0.0</span></p>
+      <p>Taxes: <span>Rs.0.0</span></p>
+      <p>Coupon Discount: <span>$100</span></p>
+      <h4>Total: <span>$248</span></h4>
+    </div>
+
+    <div class="payment-options">
+      <div class="dropdown" id="paymentDropdown">
+        <button id="choosePaymentBtn">Choose payment <i class="fa fa-chevron-down"></i></button>
+        <div class="dropdown-content" id="dropdownMenu">
+          <p onclick="showPayment('google')">Google Pay <img src="images/gpay.png" style="width: 20px;height: 20px;"/></p>
+          <p onclick="showPayment('phone')">Phone Pay<img src="images/phonepay.png" style="width: 20px;height: 20px;"/></p>
+          <p onclick="showPayment('paypal')">PayPal<img src="images/paypal.png" style="width: 20px;height: 20px;"/></p>
+        </div>
+      </div>
+
+      <!-- Payment Details -->
+      <div class="payment-details" id="paymentDetails">
+        <h4>Payment Details</h4>
+        <div class="upi-section">
+          <label>Enter Name:</label>
+          <input type="text" placeholder="Your Name" />
+          <label>Enter UPI ID:</label>
+          <input type="text" placeholder="example@upi" />
+          <button id="confirmPaymentBtn">Confirm payment</button>
+        </div>
+      </div>
+
+      <!-- Success Animation -->
+      <div class="success-box" id="successBox">
+        <div class="checkmark"></div>
+        <h3>Payment Successful!</h3>
+        <p>Thank you for shopping with The Market.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+ <!-- Footer Section -->
+<footer class="footer-section">
+  <div class="footer-container">
+   <div class="market-logo">
+        <img src="images/themarket.png" alt="The Market Logo">
+      </div>
+    <div class="footer-logo">
+     
+      <p>Follow Us On :</p>
+     
+       <div class="footer-socials">
+        <a href="#"> <i class="fa-brands fa-facebook"></i>                  </a>
+        <a href="#"> <i class="fa-brands fa-instagram"></i></a>
+        <a href="#"> <i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+     
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li>About us</li>
+          <li>Blog</li>
+          <li>Contact us</li>
+          <li>Career</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Customer Service</h4>
+        <ul>
+          <li>My Account</li>
+          <li>Track your order</li>
+          <li>Return</li>
+          <li>FAQ</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Our Information</h4>
+        <ul>
+          <li>Privacy</li>
+          <li>Terms & Conditions</li>
+          <li>Return Policy</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact Info</h4>
+        <ul>
+          <li>123-456-789</li>
+          <li>example@gmail.com</li>
+          <li>72, North Street</li>
+          <li>Mumbai - 001</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 The Market. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+  </div>
+</footer>
+<script>
+    // --- Profile dropdown toggle ---
+  const profileIcon = document.getElementById('profileIcon');
+  const profileDropdown = document.getElementById('profileDropdown');
+
+  profileIcon.addEventListener('click', (e) => {
+    e.stopPropagation();
+    profileDropdown.classList.toggle('show-dropdown');
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+      profileDropdown.classList.remove('show-dropdown');
+    }
+  });
+
+</script>
+<script src="JS/addtocart.js"></script>
+  <script src="JS/shopping.js"></script>
+  <script src="JS/category.js"></script>
+  <script src="JS/shopping1.js"></script>
+  <script src="JS/choosepay.js"></script>
+</body>
+</html>

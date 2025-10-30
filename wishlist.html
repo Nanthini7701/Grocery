@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Market - Wishlist Section</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+/* General Reset */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#fff;color:#333;}
+
+/* Header */
+.market-header{
+  background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  position:sticky;top:0;z-index:1000;
+}
+.market-container{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px 5%;flex-wrap:wrap;
+}
+.market-logo img{width:130px;}
+.market-search{
+  display:flex;align-items:center;flex:1;margin:10px 20px;
+}
+.market-search input{
+  width:100%;padding:10px 15px;border:2px solid #4CAF50;border-right:none;
+  border-radius:25px 0 0 25px;outline:none;
+}
+.market-search button{
+  background:#4CAF50;border:none;color:#fff;padding:11px 20px;
+  border-radius:0 25px 25px 0;cursor:pointer;font-size:18px;
+}
+.icon-section{
+  display:flex;align-items:center;gap:15px;position:relative;
+}
+.icon{font-size:22px;color:#333;cursor:pointer;position:relative;text-decoration:none;}
+.icon:hover{color:#28a745;}
+.icon-badge{
+  position:absolute;top:-8px;right:-10px;background:red;color:#fff;
+  border-radius:50%;font-size:12px;width:16px;height:16px;
+  display:flex;align-items:center;justify-content:center;
+}
+.profile-pic{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid #28a745;}
+.profile-pic img{width:100%;height:100%;object-fit:cover;}
+.market-navbar ul{
+  display:flex;justify-content:center;background:white;list-style:none;
+  padding:10px 0;flex-wrap:wrap;
+}
+.market-navbar ul li{margin:0 15px;}
+.market-navbar ul li a{
+  color:black;text-decoration:none;font-weight:500;transition:color 0.3s;
+}
+.market-navbar ul li a:hover,.market-navbar ul li a.active{color:#28a745;}
+
+    /* --- Profile Dropdown --- */
+    .profile-dropdown {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      display: none;
+      flex-direction: column;
+      min-width: 200px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    .profile-dropdown a {
+      padding: 10px 15px;
+      text-decoration: none;
+      color: #333;
+      transition: background 0.3s;
+    }
+
+    .profile-dropdown a:hover {
+      background: #f0f0f0;
+    }
+
+    .show-dropdown {
+      display: flex;
+    }
+.notification-icon {
+  font-size: 20px;
+  color: #333;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  margin-left: 15px;
+  transition: color 0.3s;
+}
+
+.notification-icon:hover {
+  color: #1f8f3d;
+}
+
+/* Notification Popup Styling */
+.notification-popup {
+  position: absolute;
+  top: 75px;
+  right: 40px;
+  width: 850px;
+  background: #28a745;
+  border: 1px solid #373837;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  padding: 15px 20px;
+  display: none;
+  z-index: 100;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.notification-popup h4 {
+  margin: 0 0 10px;
+  color: #2e7d32;
+  font-size: 18px;
+}
+
+.notification-popup ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.notification-popup li {
+  color: #333;
+  font-size: 14px;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Optional: Close when clicking outside */
+body.popup-open {
+  overflow: hidden;
+}
+
+
+/* Wishlist Section */
+.wishlist-section{padding:40px 5%;text-align:center;}
+.wishlist-section h2{font-size:26px;margin-bottom:20px;}
+.wishlist-table{
+  width:100%;border-collapse:collapse;overflow-x:auto;
+  border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+.wishlist-table th{
+  background:#4CAF50;color:#fff;padding:12px;font-size:16px;
+}
+.wishlist-table td{
+  padding:15px;font-size:15px;border-bottom:1px solid #ddd;
+  vertical-align:middle;text-align:center;
+}
+.wishlist-table img{
+  width:60px;height:60px;object-fit:contain;
+}
+.stock-status{color:#f0a500;font-weight:500;}
+.add-cart-btn{
+  background:#4CAF50;color:white;border:none;
+  padding:8px 14px;border-radius:20px;cursor:pointer;font-size:14px;
+  transition:0.3s;
+}
+.add-cart-btn:hover{background:#43a047;}
+.fade-out{
+  animation:fadeOut 0.6s forwards;
+}
+@keyframes fadeOut{
+  from{opacity:1;transform:scale(1);}
+  to{opacity:0;transform:scale(0.9);}
+}
+.bottom-actions{
+  margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+}
+.bottom-actions input{
+  padding:8px 14px;border:1px solid #ccc;border-radius:20px;width:200px;
+}
+.copy-btn,.clear-btn{
+  background:#28a745;color:white;border:none;
+  padding:8px 16px;border-radius:20px;cursor:pointer;font-size:14px;
+}
+.copy-btn:hover,.clear-btn:hover{opacity:0.9;}
+
+/* Footer */
+.footer-section{
+  background:#f7a200;color:#000;padding:40px 8% 10px;margin-top:50px;
+}
+.footer-container{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;
+}
+.footer-links{display:flex;flex-wrap:wrap;gap:40px;}
+.footer-links h4{font-size:16px;margin-bottom:10px;}
+.footer-links ul{list-style:none;padding:0;}
+.footer-links li{font-size:14px;margin-bottom:6px;}
+.footer-bottom{
+  text-align:center;margin-top:30px;border-top:1px solid rgba(0,0,0,0.2);
+  padding-top:10px;font-size:13px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .wishlist-table th,.wishlist-table td{font-size:13px;padding:10px;}
+  .wishlist-table img{width:50px;height:50px;}
+  .bottom-actions{flex-direction:column;}
+}
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="market-header">
+    <div class="market-container">
+      <div class="market-logo">
+        <img src="images/themarket.png" alt="The Market Logo">
+      </div>
+
+      <div class="market-search">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+      <div class="icon-section">
+        <!-- Profile Image -->
+        <div class="profile-pic" id="profileIcon">
+          <img src="images/girlincort.png" alt="Profile Image">
+        </div>
+
+        <!-- Heart Icon -->
+        <a href="wishlist.html" class="icon" id="wishlistIcon">
+          <i class="fa fa-heart"></i>
+          <span class="icon-badge" id="wishlistCount">0</span>
+        </a>
+
+        <!-- Cart Icon -->
+        <a href="Orderdetail.html" class="icon" id="cartIcon">
+          <i class="fa fa-shopping-cart"></i>
+          <span class="icon-badge" id="cartCount">0</span>
+        </a>
+
+        <!-- Bell Icon -->
+        <div class="market-buttons">
+ 
+  <i class="fa-solid fa-bell notification-icon"></i>
+</div>
+
+    
+<!-- Notification Popup -->
+<div class="notification-popup" id="notificationPopup">
+  <h4>Order Updates</h4>
+  <ul>
+    <li>Your order has been placed successfully! We'll notify you once it’s out for delivery.</li>
+    <li>Good news! Your groceries are on the way. Track your delivery in real-time.</li>
+    <li>Your order has been delivered. Thank you for shopping with us!</li>
+  </ul>
+</div>
+       
+
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown" id="profileDropdown">
+          <a href="myaccount.html">Personal Details</a>
+          <a href="Orderdetail.html">My Orders</a>
+          <a href="password.html">Password Management</a>
+          <a href="Traceorder.html">Track Order</a>
+        </div>
+      </div>
+    </div>
+    <nav class="market-navbar">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="Shopping.html">Shopping</a></li>
+        <li><a href="Categories.html">Categories</a></li>
+        <li><a href="Blogs.html">Blogs</a></li>
+        <li><a href="Contact.html">Contact us</a></li>
+        <li><a href="About.html">About us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Wishlist Section -->
+  <section class="wishlist-section">
+    <h2>Wishlist Section</h2>
+    <table class="wishlist-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Names</th>
+          <th>Price</th>
+          <th>Date Added</th>
+          <th>Stock Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="wishlistBody">
+        <tr>
+          <td><img src="images/aashirvaad.png" alt=""></td>
+          <td>Ashirvaad Atta</td>
+          <td>$200</td>
+          <td>22 July 2025</td>
+          <td class="stock-status">InStock</td>
+          <td><button class="add-cart-btn">Add to Cart</button></td>
+        </tr>
+        <tr>
+          <td><img src="images/banana.png" alt=""></td>
+          <td>Fresh Banana</td>
+          <td>$14</td>
+          <td>22 July 2025</td>
+          <td class="stock-status">InStock</td>
+          <td><button class="add-cart-btn">Add to Cart</button></td>
+        </tr>
+        <tr>
+          <td><img src="images/cabbage.png" alt=""></td>
+          <td>Cabbage</td>
+          <td>$134</td>
+          <td>22 July 2025</td>
+          <td class="stock-status">InStock</td>
+          <td><button class="add-cart-btn">Add to Cart</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="bottom-actions">
+      <input type="text" placeholder="http://example.com">
+      <button class="copy-btn">Copy link</button>
+      <button class="clear-btn">Clear Wishlist</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="footer-container">
+      <div class="footer-links">
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li>About Us</li>
+            <li>Blog</li>
+            <li>Contact Us</li>
+            <li>Career</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Customer Service</h4>
+          <ul>
+            <li>My Account</li>
+            <li>Track your Order</li>
+            <li>Return</li>
+            <li>FAQ</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Our Information</h4>
+          <ul>
+            <li>Privacy</li>
+            <li>User Terms & Conditions</li>
+            <li>Return Policy</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Info</h4>
+          <ul>
+            <li>123-456-789</li>
+            <li>example@gmail.com</li>
+            <li>72 North Street, Mumbai-001</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 The Market. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+    </div>
+  </footer>
+
+  <script>
+    let cartCount = 0;
+    const cartCountSpan = document.getElementById('cartCount');
+    const wishlistBody = document.getElementById('wishlistBody');
+
+    document.querySelectorAll('.add-cart-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const row = btn.closest('tr');
+        btn.textContent = "Added ✓";
+        btn.style.background = "#6c757d";
+        btn.disabled = true;
+        row.classList.add('fade-out');
+
+        setTimeout(()=>{
+          row.remove();
+          cartCount++;
+          cartCountSpan.textContent = cartCount;
+          if(wishlistBody.children.length === 0){
+            wishlistBody.innerHTML = `<tr><td colspan="6">No items in wishlist 🛒</td></tr>`;
+          }
+        },600);
+      });
+    });
+
+    // Copy wishlist link
+    document.querySelector('.copy-btn').addEventListener('click',()=>{
+      const input = document.querySelector('.bottom-actions input');
+      input.select(); document.execCommand("copy");
+      alert("Wishlist link copied!");
+    });
+
+    // Clear wishlist
+    document.querySelector('.clear-btn').addEventListener('click',()=>{
+      wishlistBody.innerHTML = `<tr><td colspan="6">No items in wishlist 🛒</td></tr>`;
+    });
+
+      // --- Profile dropdown toggle ---
+  const profileIcon = document.getElementById('profileIcon');
+  const profileDropdown = document.getElementById('profileDropdown');
+
+  profileIcon.addEventListener('click', (e) => {
+    e.stopPropagation();
+    profileDropdown.classList.toggle('show-dropdown');
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+      profileDropdown.classList.remove('show-dropdown');
+    }
+  });
+
+  </script>
+  <script src="JS/shopping.js"></script>
+  <script src="JS/category.js"></script>
+  <script src="JS/shopping1.js"></script>
+  <script src="JS/addtocart.js"></script>
+</body>
+</html>

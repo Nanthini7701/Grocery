@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>The Market</title>
+  <link rel="stylesheet" href="CSS/shopping.css">
+  
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="market-header">
+    <div class="market-container">
+      <div class="market-logo">
+        <img src="images/themarket.png" alt="The Market Logo">
+      </div>
+
+      <div class="market-search">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+      <div class="icon-section">
+        <!-- Profile Image -->
+        <div class="profile-pic" id="profileIcon">
+          <img src="images/girlincort.png" alt="Profile Image">
+        </div>
+
+        <!-- Heart Icon -->
+        <a href="wishlist.html" class="icon" id="wishlistIcon">
+          <i class="fa fa-heart"></i>
+          <span class="icon-badge" id="wishlistCount">0</span>
+        </a>
+
+        <!-- Cart Icon -->
+        <a href="Orderdetail.html" class="icon" id="cartIcon">
+          <i class="fa fa-shopping-cart"></i>
+          <span class="icon-badge" id="cartCount">0</span>
+        </a>
+
+        <!-- Bell Icon -->
+        <div class="market-buttons">
+ 
+  <i class="fa-solid fa-bell notification-icon"></i>
+</div>
+
+<!-- Notification Popup -->
+<div class="notification-popup" id="notificationPopup">
+  <h4>Order Updates</h4>
+  <ul>
+    <li>Your order has been placed successfully! We'll notify you once it’s out for delivery.</li>
+    <li>Good news! Your groceries are on the way. Track your delivery in real-time.</li>
+    <li>Your order has been delivered. Thank you for shopping with us!</li>
+  </ul>
+</div>
+       
+
+        <!-- Profile Dropdown -->
+       <div class="profile-dropdown" id="profileDropdown">
+          <a href="myaccount.html">Personal Details</a>
+          <a href="Orderdetail.html">My Orders</a>
+          <a href="password.html">Password Management</a>
+          <a href="Traceorder.html">Track Order</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="market-navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Shopping.html" class="active">Shopping</a></li>
+        <li><a href="Categories.html">Categories</a></li>
+        <li><a href="Blogs.html">Blogs</a></li>
+        <li><a href="Contact.html">Contact us</a></li>
+            <li><a href="About.html">About us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Product Section -->
+  <section class="product-container">
+    <div class="product-card">
+      <img src="images/banana.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Fresh Banana</h3>
+        <p>Fruits - 500g</p>
+        <p>$14</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/choc.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Chocolate Box</h3>
+        <p>Snacks - 750g</p>
+        <p>$234</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/onion.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Red Onion</h3>
+        <p>Vegetable - 1kg</p>
+        <p>$114</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+     <div class="product-card">
+      <img src="images/greenapple.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Fruit</h3>
+        <p>Fresh green apple 250g</p>
+        <p>$320</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+     <div class="product-card">
+      <img src="images/Borges-Extra-Light-Olive-Oil.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>Olive oil 500l</p>
+        <p>$450</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+     <div class="product-card">
+      <img src="images/Bhagyalakshmi-Ragi-Flour.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>Ragi flour 750g</p>
+        <p>$234</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+     <div class="product-card">
+      <img src="images/goldwinneroil.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>Gold winner - 750g</p>
+        <p>$114</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+     <div class="product-card">
+      <img src="images/Bhagyalakshmi-Ragi-Flour.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>Ragi flour - 250g</p>
+        <p>$320</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+     <div class="product-card">
+      <img src="images/onion.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Red Onion</h3>
+        <p>Vegetable - 1kg</p>
+        <p>$114</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+     <div class="product-card">
+      <img src="images/Double-Horse-Puttupodi-White.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>Rice flour- 500g</p>
+        <p>$332</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+     <div class="product-card">
+      <img src="images/pomogranate.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Fruits</h3>
+        <p>Pomegranate 1kg</p>
+        <p>$144</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+     <div class="product-card">
+      <img src="images/droganfruit.png" alt="">
+      <div class="wishlist-btn"> <i class="fa fa-heart"></i></div>
+      <div class="product-info">
+        <h3>Fruits</h3>
+        <p>Dragon fruit - 730g</p>
+        <p>$536</p>
+        <button class="add-btn">Add <i class="fa fa-shopping-cart"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+ <!-- Footer Section -->
+<footer class="footer-section">
+  <div class="footer-container">
+   <div class="market-logo">
+        <img src="images/themarket.png" alt="The Market Logo">
+      </div>
+    <div class="footer-logo">
+     
+      <p>Follow Us On :</p>
+     
+       <div class="footer-socials">
+        <a href="#"> <i class="fa-brands fa-facebook"></i>                  </a>
+        <a href="#"> <i class="fa-brands fa-instagram"></i></a>
+        <a href="#"> <i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+     
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li>About us</li>
+          <li>Blog</li>
+          <li>Contact us</li>
+          <li>Career</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Customer Service</h4>
+        <ul>
+          <li>My Account</li>
+          <li>Track your order</li>
+          <li>Return</li>
+          <li>FAQ</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Our Information</h4>
+        <ul>
+          <li>Privacy</li>
+          <li>Terms & Conditions</li>
+          <li>Return Policy</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact Info</h4>
+        <ul>
+          <li>123-456-789</li>
+          <li>example@gmail.com</li>
+          <li>72, North Street</li>
+          <li>Mumbai - 001</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 The Market. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+  </div>
+</footer>
+
+<script>
+    // --- Profile dropdown toggle ---
+  const profileIcon = document.getElementById('profileIcon');
+  const profileDropdown = document.getElementById('profileDropdown');
+
+  profileIcon.addEventListener('click', (e) => {
+    e.stopPropagation();
+    profileDropdown.classList.toggle('show-dropdown');
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+      profileDropdown.classList.remove('show-dropdown');
+    }
+  });
+
+</script>
+<script src="JS/addtocart.js"></script>
+  <script src="JS/shopping.js"></script>
+  <script src="JS/category.js"></script>
+  <script src="JS/shopping1.js"></script>
+</body>
+</html>

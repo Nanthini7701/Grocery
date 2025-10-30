@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Market - Category Filter Dropdown</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="CSS/category.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="market-header">
+    <div class="market-container">
+      <div class="market-logo">
+        <img src="images/themarket.png" alt="The Market Logo">
+      </div>
+
+      <div class="market-search">
+        <input type="text" placeholder="Search product category">
+        <button><i class="fa fa-search"></i></button>
+      </div>
+
+      <div class="icon-section">
+        <!-- Profile Image -->
+        <div class="profile-pic" id="profileIcon">
+          <img src="images/girlincort.png" alt="Profile Image">
+        </div>
+
+        <!-- Heart Icon -->
+        <a href="wishlist.html" class="icon" id="wishlistIcon">
+          <i class="fa fa-heart"></i>
+          <span class="icon-badge" id="wishlistCount">0</span>
+        </a>
+
+        <!-- Cart Icon -->
+        <a href="Orderdetail.html" class="icon" id="cartIcon">
+          <i class="fa fa-shopping-cart"></i>
+          <span class="icon-badge" id="cartCount">0</span>
+        </a>
+
+        <!-- Bell Icon -->
+        <div class="market-buttons">
+          <i class="fa-solid fa-bell notification-icon"></i>
+        </div>
+
+        <!-- Notification Popup -->
+        <div class="notification-popup" id="notificationPopup">
+          <h4>Order Updates</h4>
+          <ul>
+            <li>Your order has been placed successfully! We'll notify you once it’s out for delivery.</li>
+            <li>Good news! Your groceries are on the way. Track your delivery in real-time.</li>
+            <li>Your order has been delivered. Thank you for shopping with us!</li>
+          </ul>
+        </div>
+
+        <!-- Profile Dropdown -->
+         <div class="profile-dropdown" id="profileDropdown">
+          <a href="myaccount.html">Personal Details</a>
+          <a href="Orderdetail.html">My Orders</a>
+          <a href="password.html">Password Management</a>
+          <a href="Traceorder.html">Track Order</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="market-navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Shopping.html" class="active">Shopping</a></li>
+        <li><a href="Categories.html">Categories</a></li>
+        <li><a href="Blogs.html">Blogs</a></li>
+        <li><a href="Contact.html">Contact us</a></li>
+        <li><a href="About.html">About us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+ <section class="main-layout">
+
+  <!-- LEFT FILTERS -->
+  <aside class="left-panel">
+    <h3>Types of products</h3>
+    <label><input type="checkbox" name="type" value="groceries">Groceries</label>
+    <label><input type="checkbox" name="type" value="fruits">Fresh Fruits</label>
+    <label><input type="checkbox" name="type" value="snacks">Snacks & Sweets</label>
+    <label><input type="checkbox" name="type" value="vegetables">Vegetables</label>
+
+    <h3>Special offer</h3>
+    <label><input type="radio" name="offer" value="discount">Discount</label>
+    <label><input type="radio" name="offer" value="last">Last minute deals</label>
+    <label><input type="radio" name="offer" value="all">All-inclusive</label>
+
+    <h3>Prices Section</h3>
+    <label><input type="radio" name="price" value="low">Low to High</label>
+    <label><input type="radio" name="price" value="high">High to Low</label>
+    <label><input type="radio" name="price" value="below">2500 & Below</label>
+
+    <h3>Ratings</h3>
+    <label><input type="radio" name="rating" value="5">5 Star</label>
+    <label><input type="radio" name="rating" value="4">4 Star & Above</label>
+
+    <button id="filterBtn">Submit</button>
+  </aside>
+
+  <!-- PRODUCTS -->
+  <div class="product-area" id="productArea">
+    <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/aashirvaad.png" alt="">
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>Aashirvaad Atta - 1kg</p>
+        <p>$200</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="vegetables" data-name="Cabbage" data-price="134" data-rating="4.5" data-img="images/cabbage.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/cabbage.png" alt="">
+      <div class="product-info">
+        <h3>Vegetables</h3>
+        <p>Cabbage - 750g</p>
+        <p>$134</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="snacks" data-name="Chocolate Box" data-price="234" data-rating="4.5" data-img="images/choc.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/choc.png" alt="">
+      <div class="product-info">
+        <h3>Snacks & Sweets</h3>
+        <p>Box of Chocolate - 750g</p>
+        <p>$234</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+      <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/greenapple.png" alt="">
+      <div class="product-info">
+        <h3>Fruits</h3>
+        <p>greenapple - 1kg</p>
+        <p>$200</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+      <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/Anveshan-A2-Desi-Cow-Ghee.png" alt="">
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>Ghee - 1l</p>
+        <p>$800</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+      <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/Farmley-Premium-Omani-Fard-Dates.png" alt="">
+      <div class="product-info">
+        <h3>Fruits</h3>
+        <p>Dates - 1kg</p>
+        <p>$500</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+      <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/aashirvaad.png" alt="">
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>Aashirvaad Atta - 1kg</p>
+        <p>$200</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+      <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/Double-Horse-Puttupodi-White.png" alt="">
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>Rice flour - 1kg</p>
+        <p>$300</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+      <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/aashirvaad.png" alt="">
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>Aashirvaad Atta - 1kg</p>
+        <p>$200</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+
+    <div class="product-card" data-category="fruits" data-name="Fresh Banana" data-price="14" data-rating="4.5" data-img="images/banana.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/banana.png" alt="">
+      <div class="product-info">
+        <h3>Fruits</h3>
+        <p>Banana - 500g</p>
+        <p>$14</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+      <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/Borges-Extra-Light-Olive-Oil.png" alt="">
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>Olive oil - 1l</p>
+        <p>$500</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+      <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/goldwinneroil.png" alt="">
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>gold winner oil - 1l</p>
+        <p>$200</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+      <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/droganfruit.png" alt="">
+      <div class="product-info">
+        <h3>Fruits</h3>
+        <p>Dragonfruit - 1kg</p>
+        <p>$600</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+      <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/lemon.png" alt="">
+      <div class="product-info">
+        <h3>Fruits</h3>
+        <p>lemon - 1kg</p>
+        <p>$200</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+
+      <div class="product-card" data-category="groceries" data-name="Aashirvaad Atta" data-price="200" data-rating="4.5" data-img="images/aashirvaad.png">
+      <div class="wishlist-btn">♥</div>
+      <img src="images/groundnut.png" alt="">
+      <div class="product-info">
+        <h3>Grocery</h3>
+        <p>groundnut - 1kg</p>
+        <p>$400</p>
+        <button class="add-btn">Add</button>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="footer-container">
+      <div class="market-logo">
+        <img src="images/themarket.png" alt="The Market Logo">
+      </div>
+      <div class="footer-logo">
+        <p>Follow Us On :</p>
+        <div class="footer-socials">
+          <a href="#"> <i class="fa-brands fa-facebook"></i></a>
+          <a href="#"> <i class="fa-brands fa-instagram"></i></a>
+          <a href="#"> <i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li>About us</li>
+            <li>Blog</li>
+            <li>Contact us</li>
+            <li>Career</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Customer Service</h4>
+          <ul>
+            <li>My Account</li>
+            <li>Track your order</li>
+            <li>Return</li>
+            <li>FAQ</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Our Information</h4>
+          <ul>
+            <li>Privacy</li>
+            <li>Terms & Conditions</li>
+            <li>Return Policy</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Info</h4>
+          <ul>
+            <li>123-456-789</li>
+            <li>example@gmail.com</li>
+            <li>72, North Street</li>
+            <li>Mumbai - 001</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 The Market. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Get counts
+    let wishlist = JSON.parse(localStorage.getItem("wishlistItems")) || [];
+    let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+    const wishlistCount = document.getElementById("wishlistCount");
+    const cartCount = document.getElementById("cartCount");
+
+    wishlistCount.textContent = wishlist.length;
+    cartCount.textContent = cart.length;
+
+    // Handle Wishlist
+    document.querySelectorAll(".wishlist-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".product-card");
+        const product = {
+          name: card.dataset.name,
+          price: card.dataset.price,
+          img: card.dataset.img
+        };
+
+        const index = wishlist.findIndex(i => i.name === product.name);
+        if (index === -1) {
+          wishlist.push(product);
+          btn.classList.add("active");
+        } else {
+          wishlist.splice(index, 1);
+          btn.classList.remove("active");
+        }
+        wishlistCount.textContent = wishlist.length;
+        localStorage.setItem("wishlistItems", JSON.stringify(wishlist));
+      });
+    });
+
+    // Handle Add to Cart
+    document.querySelectorAll(".add-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".product-card");
+        const product = {
+          name: card.dataset.name,
+          price: card.dataset.price,
+          img: card.dataset.img,
+          qty: 1
+        };
+
+        if (!cart.some(i => i.name === product.name)) {
+          cart.push(product);
+          btn.textContent = "Added ✓";
+          btn.disabled = true;
+          btn.style.background = "#6c757d";
+        }
+
+        cartCount.textContent = cart.length;
+        localStorage.setItem("cartItems", JSON.stringify(cart));
+      });
+    });
+
+    // Category Filter
+    const filter = document.getElementById("categoryFilter");
+    const products = document.querySelectorAll(".product-card");
+    filter.addEventListener("change", () => {
+      const selected = filter.value;
+      products.forEach(card => {
+        card.style.display = (selected === "all" || card.dataset.category === selected)
+          ? "block"
+          : "none";
+      });
+    });
+    
+    // --- Profile dropdown toggle ---
+  const profileIcon = document.getElementById('profileIcon');
+  const profileDropdown = document.getElementById('profileDropdown');
+
+  profileIcon.addEventListener('click', (e) => {
+    e.stopPropagation();
+    profileDropdown.classList.toggle('show-dropdown');
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!profileIcon.contains(e.target) && !profileDropdown.contains(e.target)) {
+      profileDropdown.classList.remove('show-dropdown');
+    }
+  });
+
+
+  </script>
+  <script src="JS/category.js"></script>
+  <script src="JS/category1.js"></script>
+</body>
+</html>
